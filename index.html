@@ -16,13 +16,16 @@
   html{background:#1b0b2e;}
   body{font-family:'Nunito',sans-serif;color:var(--cream);
     background:
-      radial-gradient(1200px 55% at 50% 0%, rgba(224,179,94,.26), transparent 70%),
-      radial-gradient(1100px 45% at 50% 100%, rgba(74,15,31,.95), transparent 60%),
-      linear-gradient(170deg,#1b0b2e 0%,#2a1022 55%,#3a0f1f 100%);
+      radial-gradient(900px 42% at 50% -2%, rgba(232,197,126,.42), transparent 62%),
+      radial-gradient(1000px 48% at 50% 102%, rgba(150,26,52,.80), transparent 60%),
+      radial-gradient(640px 440px at 88% 18%, rgba(177,30,56,.30), transparent 60%),
+      radial-gradient(640px 440px at 12% 82%, rgba(110,30,90,.32), transparent 60%),
+      linear-gradient(165deg,#25123a 0%,#3a1030 52%,#4a0f1f 100%);
     background-repeat:no-repeat;background-size:100% 100%;
     min-height:100vh;
     padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);
     overflow-x:hidden;position:relative;}
+  body.confirmed{display:flex;align-items:center;justify-content:center;}
   #embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
   .ember{position:absolute;top:-6vh;border-radius:50%;pointer-events:none;animation:fall linear infinite;will-change:transform;}
   @keyframes fall{0%{transform:translateY(-6vh) translateX(0);}100%{transform:translateY(112vh) translateX(var(--drift));}}
@@ -242,6 +245,7 @@
       else{emo.textContent="💛";title.textContent="We'll miss you!";}
       document.getElementById('invite').style.display='none';
       document.getElementById('confirm').classList.add('show');
+      document.body.classList.add('confirmed');
       window.scrollTo({top:0,behavior:'smooth'});
       btn.disabled=false;btn.textContent="Send my RSVP 🌙";
     }
@@ -266,6 +270,7 @@
 
   document.getElementById('againBtn').addEventListener('click',function(){
     document.getElementById('confirm').classList.remove('show');
+    document.body.classList.remove('confirmed');
     document.getElementById('invite').style.display='block';
     window.scrollTo({top:0,behavior:'smooth'});
   });
