@@ -25,7 +25,8 @@
     min-height:100vh;
     padding:calc(env(safe-area-inset-top) + 34px) calc(env(safe-area-inset-right) + 46px) calc(env(safe-area-inset-bottom) + 38px) calc(env(safe-area-inset-left) + 46px);
     overflow-x:hidden;position:relative;}
-  body.confirmed{display:flex;align-items:center;justify-content:center;}
+  body.confirmed{display:flex;align-items:center;justify-content:center;
+    padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px) 22px;}
   #embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
   .ember{position:absolute;top:-6vh;border-radius:50%;pointer-events:none;animation:fall linear infinite;will-change:transform;}
   @keyframes fall{0%{transform:translateY(-6vh) translateX(0);}100%{transform:translateY(112vh) translateX(var(--drift));}}
@@ -90,8 +91,10 @@
   #confirm{display:none;text-align:center;}
   #confirm.show{display:block;animation:pop .4s ease;}
   @keyframes pop{0%{transform:scale(.9);opacity:0;}100%{transform:scale(1);opacity:1;}}
-  #confirm .big{font-size:3.2rem;margin:6px 0;}
-  #confirm h2{font-size:1.85rem;}
+  #confirm{padding:8px 0;}
+  #confirm .big{font-size:3.8rem;margin:6px 0;}
+  #confirm h2{font-size:2rem;}
+  .recap{display:none;margin:14px auto 6px;background:var(--cream-soft);border:1px solid rgba(224,179,94,.55);border-radius:14px;padding:13px 18px;font-family:'Fraunces',serif;font-weight:600;color:var(--wine);font-size:1.05rem;line-height:1.45;}
   .mini{font-size:.8rem;color:#b08a73;text-align:center;margin-top:18px;}
   .heart{color:var(--pom);}
 </style>
@@ -179,6 +182,7 @@
     <div class="big" id="confirmEmoji">🎉</div>
     <h2 id="confirmTitle">We can't wait to see you!</h2>
     <p class="rsvp-intro" id="confirmSub">Yalda mobarak! ❤️</p>
+    <div class="recap" id="confirmRecap"></div>
     <button class="btn secondary" id="againBtn">← Back to the invite</button>
   </section>
 
@@ -243,6 +247,11 @@
       if(state.attending.indexOf("Yes")===0){emo.textContent="🎉";title.textContent="We can't wait to see you!";}
       else if(state.attending.indexOf("Maybe")===0){emo.textContent="🤞";title.textContent="Fingers crossed!";}
       else{emo.textContent="💛";title.textContent="We'll miss you!";}
+      var recap=document.getElementById('confirmRecap'),comingR=state.attending.indexOf("Can't")!==0;
+      recap.textContent = comingR
+        ? name + (state.party>1 ? '  ·  party of '+state.party : '  ·  just you') + '  ·  Sat, Dec 19'
+        : name + '  ·  maybe next year 💛';
+      recap.style.display='block';
       document.getElementById('invite').style.display='none';
       document.getElementById('confirm').classList.add('show');
       document.body.classList.add('confirmed');
