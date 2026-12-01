@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logan & Elnaz's Yalda Night</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&family=Vazirmatn:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1b0b2e;--night2:#2a1022;--wine:#4a0f1f;
+    --pom:#b11e38;--pom-soft:#d13a52;--seed:#ff6b7f;
+    --gold:#e0b35e;--gold-soft:#f0cf8f;
+    --cream:#fdf1e0;--cream-soft:#f6e6cf;--ink:#2a1620;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{font-family:'Nunito',sans-serif;color:var(--cream);
+    background:
+      radial-gradient(1200px 700px at 50% -8%, rgba(224,179,94,.28), transparent 60%),
+      radial-gradient(900px 600px at 50% 120%, #4a0f1f 0%, transparent 55%),
+      linear-gradient(170deg,#1b0b2e 0%,#2a1022 55%,#3a0f1f 100%);
+    min-height:100%;
+    padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);
+    overflow-x:hidden;position:relative;}
+  #embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .ember{position:absolute;top:-6vh;border-radius:50%;pointer-events:none;animation:fall linear infinite;will-change:transform;}
+  @keyframes fall{0%{transform:translateY(-6vh) translateX(0);}100%{transform:translateY(112vh) translateX(var(--drift));}}
+  @media (prefers-reduced-motion: reduce){ .ember{display:none;} }
+
+  .card{position:relative;z-index:1;max-width:560px;margin:0 auto;
+    background:linear-gradient(180deg, rgba(253,241,224,.98), rgba(246,230,207,.98));
+    color:var(--ink);border-radius:28px;padding:30px 24px 26px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 0 0 2px rgba(224,179,94,.4);}
+  .pom{width:58px;height:66px;display:block;margin:0 auto 2px;}
+  .greeting{text-align:center;margin:2px 0 8px;}
+  .greeting .fa{font-family:'Vazirmatn',sans-serif;font-weight:700;font-size:1.7rem;color:var(--pom);direction:rtl;}
+  .greeting .en{font-family:'Caveat',cursive;font-size:1.35rem;color:var(--gold);margin-top:-2px;}
+  .ribbon{text-align:center;font-family:'Caveat',cursive;font-size:1.45rem;color:var(--pom);letter-spacing:.3px;margin-bottom:2px;}
+  h1{font-family:'Fraunces',serif;font-weight:600;color:var(--wine);text-align:center;line-height:1.08;font-size:2.4rem;margin:2px 0 6px;}
+  h1 .amp{color:var(--gold);font-style:italic;}
+  .subtitle{text-align:center;font-family:'Caveat',cursive;font-size:1.45rem;color:var(--pom);margin-bottom:6px;}
+  .solstice{text-align:center;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;color:#9a6a4e;font-weight:700;margin-bottom:12px;}
+  .divider{display:flex;align-items:center;gap:10px;color:var(--gold);margin:16px 2px;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .divider .d{font-size:1rem;}
+  .details{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;margin:6px 0 4px;}
+  .details .ic{font-size:1.25rem;width:40px;height:40px;display:grid;place-items:center;background:var(--wine);color:var(--gold-soft);border-radius:12px;}
+  .details .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:1.2px;color:#9a6a4e;font-weight:700;}
+  .details .val{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--wine);font-weight:600;line-height:1.2;}
+  .countdown{text-align:center;margin:18px 0 4px;background:var(--wine);color:var(--cream);border-radius:16px;padding:12px;}
+  .countdown .num{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--gold-soft);}
+  .countdown .cap{font-size:.8rem;letter-spacing:1px;text-transform:uppercase;opacity:.9;}
+  .arrival{margin-top:14px;background:var(--cream-soft);border:1px solid rgba(224,179,94,.5);border-radius:14px;padding:12px 16px;}
+  .arrival-h{font-weight:800;color:var(--wine);font-size:.95rem;margin-bottom:3px;}
+  .arrival-b{color:#7a5340;font-size:.92rem;line-height:1.45;}
+  h2{font-family:'Fraunces',serif;color:var(--wine);font-size:1.45rem;text-align:center;margin:6px 0 4px;}
+  .rsvp-intro{text-align:center;color:#7a5340;font-size:.95rem;margin-bottom:14px;}
+  label.field{display:block;margin:14px 0 6px;font-weight:700;color:var(--wine);font-size:.95rem;}
+  input[type=text], textarea{width:100%;font-family:'Nunito',sans-serif;font-size:1rem;color:var(--ink);background:#fff;border:2px solid #e8d6b8;border-radius:14px;padding:12px 14px;outline:none;transition:border-color .15s;}
+  input[type=text]:focus, textarea:focus{border-color:var(--gold);}
+  textarea{resize:vertical;min-height:70px;}
+  .choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+  .choice{cursor:pointer;text-align:center;border:2px solid #e8d6b8;background:#fff;border-radius:14px;padding:12px 6px;font-weight:700;color:var(--wine);transition:all .15s;font-size:.92rem;}
+  .choice .emo{display:block;font-size:1.5rem;margin-bottom:2px;}
+  .choice.sel{border-color:var(--pom);background:var(--pom);color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px rgba(177,30,56,.3);}
+  .stepper{display:flex;align-items:center;gap:16px;}
+  .stepper button{width:46px;height:46px;border-radius:50%;border:2px solid var(--pom);background:#fff;color:var(--pom);font-size:1.5rem;font-weight:800;cursor:pointer;line-height:1;transition:all .12s;}
+  .stepper button:active{transform:scale(.92);}
+  .stepper .count{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--wine);min-width:28px;text-align:center;}
+  .stepper .hint{font-size:.85rem;color:#9a6a4e;}
+  .btn{width:100%;margin-top:20px;border:none;cursor:pointer;background:linear-gradient(180deg,var(--pom-soft),var(--pom));color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:1.2rem;padding:15px;border-radius:16px;box-shadow:0 10px 22px rgba(177,30,56,.4);transition:transform .12s;}
+  .btn:active{transform:translateY(2px);}
+  .btn:disabled{opacity:.6;cursor:default;}
+  .btn.secondary{background:#fff;color:var(--wine);border:2px solid var(--wine);box-shadow:none;font-size:1.05rem;margin-top:10px;}
+  .err{color:var(--pom);font-weight:700;text-align:center;margin-top:10px;min-height:1.1em;font-size:.9rem;}
+  #coming{margin-top:4px;}
+  .stats{display:flex;gap:10px;justify-content:center;margin:8px 0 12px;flex-wrap:wrap;}
+  .stat{background:var(--wine);color:var(--cream);border-radius:14px;padding:10px 16px;text-align:center;min-width:92px;}
+  .stat .n{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--gold-soft);line-height:1;}
+  .stat .l{font-size:.72rem;letter-spacing:.8px;text-transform:uppercase;opacity:.9;margin-top:3px;}
+  .guestlist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px;}
+  .chip{background:#fff;border:2px solid #e8d6b8;border-radius:999px;padding:6px 13px;font-weight:700;color:var(--wine);font-size:.9rem;}
+  .chip .plus{color:var(--pom);font-weight:800;}
+  .chip.maybe{border-style:dashed;color:#8a6a3a;}
+  .empty{text-align:center;color:#b08a73;font-size:.92rem;padding:6px 0;}
+  #confirm{display:none;text-align:center;}
+  #confirm.show{display:block;animation:pop .4s ease;}
+  @keyframes pop{0%{transform:scale(.9);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  #confirm .big{font-size:3.2rem;margin:6px 0;}
+  #confirm h2{font-size:1.85rem;}
+  .mini{font-size:.8rem;color:#b08a73;text-align:center;margin-top:18px;}
+  .heart{color:var(--pom);}
+</style>
+</head>
+<body>
+<div id="embers" aria-hidden="true"></div>
+
+<main class="card">
+  <section id="invite">
+    <svg class="pom" viewBox="0 0 60 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke="#e0b35e" stroke-width="2.4" stroke-linecap="round">
+        <path d="M30 11 V3"/><path d="M30 8 L23.5 3.5"/><path d="M30 8 L36.5 3.5"/>
+      </g>
+      <path d="M30 10c-4.5 0-8 2.8-8 2.8s3.5 2.4 8 2.4 8-2.4 8-2.4S34.5 10 30 10z" fill="#7d1327"/>
+      <circle cx="30" cy="41" r="23" fill="url(#pg)"/>
+      <ellipse cx="22" cy="33" rx="6" ry="9" fill="#ffffff" opacity="0.12"/>
+      <g fill="#ffd1d9" opacity="0.85">
+        <circle cx="24" cy="39" r="1.9"/><circle cx="31" cy="36" r="1.9"/><circle cx="37" cy="41" r="1.9"/>
+        <circle cx="27" cy="46" r="1.9"/><circle cx="35" cy="47" r="1.9"/><circle cx="30" cy="42" r="1.9"/>
+      </g>
+      <defs><radialGradient id="pg" cx="0.4" cy="0.35" r="0.85">
+        <stop offset="0" stop-color="#d13a52"/><stop offset="1" stop-color="#9e1b32"/>
+      </radialGradient></defs>
+    </svg>
+
+    <div class="greeting">
+      <div class="fa">شب یلدا مبارک</div>
+      <div class="en">Happy Yalda</div>
+    </div>
+
+    <div class="ribbon">Logan &amp; Elnaz invite you to celebrate</div>
+    <h1>Yalda Night</h1>
+    <div class="subtitle">pomegranates, poetry &amp; candlelight</div>
+    <div class="solstice">the longest night of the year</div>
+
+    <div class="divider"><span class="d">🕯️</span></div>
+
+    <div class="details">
+      <div class="ic">📅</div><div><div class="lbl">When</div><div class="val">Saturday, December 19th</div></div>
+      <div class="ic">🌙</div><div><div class="lbl">Time</div><div class="val">7:00 PM, as the long night begins</div></div>
+      <div class="ic">📍</div><div><div class="lbl">Where</div><div class="val">20487 65 Ave, Langley, BC</div></div>
+      <div class="ic">🍉</div><div><div class="lbl">We'll have</div><div class="val">Food, drinks &amp; good company</div></div>
+    </div>
+
+    <div class="countdown">
+      <div class="num" id="cdNum">—</div>
+      <div class="cap" id="cdCap">nights until Yalda</div>
+    </div>
+
+    <div class="arrival">
+      <div class="arrival-h">🚗 Getting here</div>
+      <div class="arrival-b">[Parking &amp; access instructions go here — e.g. where to park, which door, buzzer/unit, gate code.]</div>
+    </div>
+
+    <div class="divider"><span class="d">✨</span></div>
+
+    <h2>Will you join us?</h2>
+    <p class="rsvp-intro">Fill this in and we'll see your RSVP instantly 💌</p>
+
+    <label class="field" for="name">Your name</label>
+    <input type="text" id="name" placeholder="e.g. Jordan Smith" autocomplete="name">
+
+    <label class="field">Can you make it?</label>
+    <div class="choices" id="choices">
+      <div class="choice" data-val="Yes! 🎉"><span class="emo">🎉</span>I'll be there</div>
+      <div class="choice" data-val="Maybe 🤔"><span class="emo">🤔</span>Maybe</div>
+      <div class="choice" data-val="Can't make it 😢"><span class="emo">😢</span>Can't make it</div>
+    </div>
+
+    <div id="guestWrap">
+      <label class="field">Bringing anyone?</label>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="fewer guests">–</button>
+        <span class="count" id="guestCount">0</span>
+        <button type="button" id="plus" aria-label="more guests">+</button>
+        <span class="hint">extra guest(s)</span>
+      </div>
+    </div>
+
+    <label class="field" for="note">A note for the hosts <span style="font-weight:400;color:#b08a73">(optional, private)</span></label>
+    <textarea id="note" placeholder="Can't wait! / I'll bring ajīl / dietary notes…"></textarea>
+
+    <button class="btn" id="submit">Send my RSVP 🌙</button>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section id="confirm">
+    <div class="big" id="confirmEmoji">🎉</div>
+    <h2 id="confirmTitle">You're on the list!</h2>
+    <p class="rsvp-intro" id="confirmSub">Logan &amp; Elnaz can see your RSVP. Yalda mobarak!</p>
+    <button class="btn secondary" id="againBtn">← Back to the invite</button>
+  </section>
+
+  <div class="mini">Made with <span class="heart">♥</span> for the longest, coziest night</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var PARTY=new Date(2026,11,19,19,0,0);
+
+  (function(){
+    var layer=document.getElementById('embers');
+    var cols=['#e0b35e','#f0cf8f','#ff6b7f','#d13a52'];
+    var n=window.innerWidth<500?20:32;
+    for(var i=0;i<n;i++){
+      var e=document.createElement('span');e.className='ember';
+      var s=(Math.random()*5+3);var c=cols[Math.floor(Math.random()*cols.length)];
+      e.style.left=(Math.random()*100)+'vw';e.style.width=s+'px';e.style.height=s+'px';
+      e.style.background=c;e.style.boxShadow='0 0 '+(s*2)+'px '+c;
+      e.style.opacity=(Math.random()*0.4+0.4);
+      e.style.setProperty('--drift',(Math.random()*70-35)+'px');
+      e.style.animationDuration=(Math.random()*9+8)+'s';e.style.animationDelay=(-Math.random()*14)+'s';
+      layer.appendChild(e);
+    }
+  })();
+
+  (function(){
+    var t=new Date();t.setHours(0,0,0,0);var p=new Date(PARTY);p.setHours(0,0,0,0);
+    var days=Math.round((p-t)/86400000),num=document.getElementById('cdNum'),cap=document.getElementById('cdCap');
+    if(days>1){num.textContent=days;cap.textContent="nights until Yalda";}
+    else if(days===1){num.textContent="1";cap.textContent="night until Yalda!";}
+    else if(days===0){num.textContent="🌙";cap.textContent="It's tonight! See you soon";}
+    else{num.textContent="♥";cap.textContent="Thank you for celebrating with us";}
+  })();
+
+  var state={attending:"",guests:0};
+  var choices=document.querySelectorAll('.choice');
+  choices.forEach(function(c){
+    c.addEventListener('click',function(){
+      choices.forEach(function(x){x.classList.remove('sel');});c.classList.add('sel');
+      state.attending=c.getAttribute('data-val');
+      var notComing=state.attending.indexOf("Can't")===0;
+      document.getElementById('guestWrap').style.display=notComing?'none':'block';
+      if(notComing){state.guests=0;document.getElementById('guestCount').textContent='0';}
+      document.getElementById('err').textContent='';
+    });
+  });
+  var gc=document.getElementById('guestCount');
+  document.getElementById('plus').addEventListener('click',function(){if(state.guests<10){state.guests++;gc.textContent=state.guests;}});
+  document.getElementById('minus').addEventListener('click',function(){if(state.guests>0){state.guests--;gc.textContent=state.guests;}});
+
+  var WEB3_ENDPOINT="https://api.web3forms.com/submit";
+  var WEB3_KEY="f5b11d67-ae2b-45d6-b3f8-19f35278c9f9";
+
+  document.getElementById('submit').addEventListener('click',function(){
+    var name=document.getElementById('name').value.trim();var err=document.getElementById('err');
+    if(!name){err.textContent="Please add your name 🙂";return;}
+    if(!state.attending){err.textContent="Let us know if you can make it!";return;}
+    var btn=this;btn.disabled=true;btn.textContent="Sending… ⏳";
+    var payload={name:name,response:state.attending,guests:state.guests,note:document.getElementById('note').value.trim()};
+    function success(data){
+      var emo=document.getElementById('confirmEmoji'),title=document.getElementById('confirmTitle');
+      if(state.attending.indexOf("Yes")===0){emo.textContent="🎉";title.textContent="You're on the list!";}
+      else if(state.attending.indexOf("Maybe")===0){emo.textContent="🤞";title.textContent="Fingers crossed!";}
+      else{emo.textContent="💛";title.textContent="We'll miss you!";}
+      document.getElementById('invite').style.display='none';
+      document.getElementById('confirm').classList.add('show');
+      window.scrollTo({top:0,behavior:'smooth'});
+      btn.disabled=false;btn.textContent="Send my RSVP 🌙";
+    }
+    function failure(){err.textContent="Hmm, that didn't send. Try once more?";btn.disabled=false;btn.textContent="Send my RSVP 🌙";}
+    var coming=payload.response.indexOf("Can't")!==0;
+    fetch(WEB3_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({
+        access_key:WEB3_KEY,
+        subject:"Yalda RSVP: "+payload.name+" — "+payload.response,
+        from_name:"Yalda Night RSVP",
+        Name:payload.name,
+        Response:payload.response,
+        Party_size:coming?(1+payload.guests):0,
+        Extra_guests:payload.guests,
+        Note:payload.note||"(none)"
+      })
+    }).then(function(r){return r.json();})
+      .then(function(d){ if(d&&d.success){success();} else {failure();} })
+      .catch(failure);
+  });
+
+  document.getElementById('againBtn').addEventListener('click',function(){
+    document.getElementById('confirm').classList.remove('show');
+    document.getElementById('invite').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
