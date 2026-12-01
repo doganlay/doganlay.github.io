@@ -14,11 +14,13 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html,body{height:100%;}
+  html{background:#1b0b2e;}
   body{font-family:'Nunito',sans-serif;color:var(--cream);
     background:
       radial-gradient(1200px 700px at 50% -8%, rgba(224,179,94,.28), transparent 60%),
       radial-gradient(900px 600px at 50% 120%, #4a0f1f 0%, transparent 55%),
       linear-gradient(170deg,#1b0b2e 0%,#2a1022 55%,#3a0f1f 100%);
+    background-repeat:no-repeat;background-attachment:fixed;background-size:cover;
     min-height:100%;
     padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);
     overflow-x:hidden;position:relative;}
@@ -158,12 +160,12 @@
     </div>
 
     <div id="guestWrap">
-      <label class="field">Bringing anyone?</label>
+      <label class="field">Party size</label>
       <div class="stepper">
-        <button type="button" id="minus" aria-label="fewer guests">–</button>
-        <span class="count" id="guestCount">0</span>
-        <button type="button" id="plus" aria-label="more guests">+</button>
-        <span class="hint">extra guest(s)</span>
+        <button type="button" id="minus" aria-label="fewer">–</button>
+        <span class="count" id="guestCount">1</span>
+        <button type="button" id="plus" aria-label="more">+</button>
+        <span class="hint">including you</span>
       </div>
     </div>
 
@@ -176,8 +178,8 @@
 
   <section id="confirm">
     <div class="big" id="confirmEmoji">🎉</div>
-    <h2 id="confirmTitle">You're on the list!</h2>
-    <p class="rsvp-intro" id="confirmSub">Logan &amp; Elnaz can see your RSVP. Yalda mobarak!</p>
+    <h2 id="confirmTitle">We can't wait to see you!</h2>
+    <p class="rsvp-intro" id="confirmSub">Yalda mobarak! ❤️</p>
     <button class="btn secondary" id="againBtn">← Back to the invite</button>
   </section>
 
@@ -214,7 +216,7 @@
     else{num.textContent="♥";cap.textContent="Thank you for celebrating with us";}
   })();
 
-  var state={attending:"",guests:0};
+  var state={attending:"",party:1};
   var choices=document.querySelectorAll('.choice');
   choices.forEach(function(c){
     c.addEventListener('click',function(){
@@ -222,13 +224,12 @@
       state.attending=c.getAttribute('data-val');
       var notComing=state.attending.indexOf("Can't")===0;
       document.getElementById('guestWrap').style.display=notComing?'none':'block';
-      if(notComing){state.guests=0;document.getElementById('guestCount').textContent='0';}
       document.getElementById('err').textContent='';
     });
   });
   var gc=document.getElementById('guestCount');
-  document.getElementById('plus').addEventListener('click',function(){if(state.guests<10){state.guests++;gc.textContent=state.guests;}});
-  document.getElementById('minus').addEventListener('click',function(){if(state.guests>0){state.guests--;gc.textContent=state.guests;}});
+  document.getElementById('plus').addEventListener('click',function(){if(state.party<12){state.party++;gc.textContent=state.party;}});
+  document.getElementById('minus').addEventListener('click',function(){if(state.party>1){state.party--;gc.textContent=state.party;}});
 
   var WEB3_ENDPOINT="https://api.web3forms.com/submit";
   var WEB3_KEY="f5b11d67-ae2b-45d6-b3f8-19f35278c9f9";
@@ -238,10 +239,10 @@
     if(!name){err.textContent="Please add your name 🙂";return;}
     if(!state.attending){err.textContent="Let us know if you can make it!";return;}
     var btn=this;btn.disabled=true;btn.textContent="Sending… ⏳";
-    var payload={name:name,response:state.attending,guests:state.guests,note:document.getElementById('note').value.trim()};
+    var payload={name:name,response:state.attending,party:state.party,note:document.getElementById('note').value.trim()};
     function success(data){
       var emo=document.getElementById('confirmEmoji'),title=document.getElementById('confirmTitle');
-      if(state.attending.indexOf("Yes")===0){emo.textContent="🎉";title.textContent="You're on the list!";}
+      if(state.attending.indexOf("Yes")===0){emo.textContent="🎉";title.textContent="We can't wait to see you!";}
       else if(state.attending.indexOf("Maybe")===0){emo.textContent="🤞";title.textContent="Fingers crossed!";}
       else{emo.textContent="💛";title.textContent="We'll miss you!";}
       document.getElementById('invite').style.display='none';
@@ -260,8 +261,8 @@
         from_name:"Yalda Night RSVP",
         Name:payload.name,
         Response:payload.response,
-        Party_size:coming?(1+payload.guests):0,
-        Extra_guests:payload.guests,
+        Party_size:coming?payload.party:0,
+        Extra_guests:coming?(payload.party-1):0,
         Note:payload.note||"(none)"
       })
     }).then(function(r){return r.json();})
