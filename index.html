@@ -95,6 +95,11 @@
   #confirm .big{font-size:3.8rem;margin:6px 0;}
   #confirm h2{font-size:2rem;}
   .recap{display:none;margin:14px auto 6px;background:var(--cream-soft);border:1px solid rgba(224,179,94,.55);border-radius:14px;padding:13px 18px;font-family:'Fraunces',serif;font-weight:600;color:var(--wine);font-size:1.05rem;line-height:1.45;}
+  .cal{display:none;margin:14px auto 2px;}
+  .cal-label{font-size:.78rem;letter-spacing:.8px;text-transform:uppercase;color:#9a6a4e;font-weight:700;margin-bottom:8px;}
+  .cal-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .cal-btn{text-decoration:none;background:#fff;border:2px solid #e8d6b8;border-radius:12px;padding:9px 13px;font-weight:700;color:var(--wine);font-size:.88rem;font-family:'Nunito',sans-serif;}
+  .cal-btn:active{transform:translateY(1px);}
   .mini{font-size:.8rem;color:#b08a73;text-align:center;margin-top:18px;}
   .heart{color:var(--pom);}
 </style>
@@ -183,6 +188,14 @@
     <h2 id="confirmTitle">We can't wait to see you!</h2>
     <p class="rsvp-intro" id="confirmSub">Yalda mobarak! ❤️</p>
     <div class="recap" id="confirmRecap"></div>
+    <div class="cal" id="calBlock">
+      <div class="cal-label">Add it to your calendar</div>
+      <div class="cal-btns">
+        <a class="cal-btn" id="calGoogle" target="_blank" rel="noopener">📅 Google</a>
+        <a class="cal-btn" id="calOutlook" target="_blank" rel="noopener">📅 Outlook</a>
+        <a class="cal-btn" id="calIcs" download="Yalda-Night.ics">📅 Apple / .ics</a>
+      </div>
+    </div>
     <button class="btn secondary" id="againBtn">← Back to the invite</button>
   </section>
 
@@ -236,6 +249,28 @@
   var WEB3_ENDPOINT="https://api.web3forms.com/submit";
   var WEB3_KEY="f5b11d67-ae2b-45d6-b3f8-19f35278c9f9";
 
+  // Build "Add to calendar" links (7:00–11:00 PM, Dec 19 2026, Vancouver / PST = UTC-8)
+  (function(){
+    var startUTC="20261220T030000Z", endUTC="20261220T070000Z";
+    var title="Yalda Night — Logan & Elnaz";
+    var loc="20487 65 Ave, Langley, BC";
+    var desc="Yalda Night celebration. Details: https://doganlay.github.io";
+    var g="https://www.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)
+      +"&dates="+startUTC+"/"+endUTC+"&location="+encodeURIComponent(loc)+"&details="+encodeURIComponent(desc);
+    var o="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject="
+      +encodeURIComponent(title)+"&startdt=2026-12-19T19:00:00-08:00&enddt=2026-12-19T23:00:00-08:00"
+      +"&location="+encodeURIComponent(loc)+"&body="+encodeURIComponent(desc);
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Yalda//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+      "UID:yalda-logan-elnaz-2026@doganlay.github.io","DTSTAMP:20261201T000000Z",
+      "DTSTART:"+startUTC,"DTEND:"+endUTC,"SUMMARY:"+title,"LOCATION:"+loc,"DESCRIPTION:"+desc,
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var gEl=document.getElementById('calGoogle'); if(gEl){gEl.href=g;}
+    var oEl=document.getElementById('calOutlook'); if(oEl){oEl.href=o;}
+    var iEl=document.getElementById('calIcs');
+    if(iEl){ try{ iEl.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); }
+             catch(e){ iEl.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics); } }
+  })();
+
   document.getElementById('submit').addEventListener('click',function(){
     var name=document.getElementById('name').value.trim();var err=document.getElementById('err');
     if(!name){err.textContent="Please add your name 🙂";return;}
@@ -252,6 +287,7 @@
         ? name + (state.party>1 ? '  ·  party of '+state.party : '  ·  just you') + '  ·  Sat, Dec 19'
         : name + '  ·  maybe next year 💛';
       recap.style.display='block';
+      document.getElementById('calBlock').style.display = comingR ? 'block' : 'none';
       document.getElementById('invite').style.display='none';
       document.getElementById('confirm').classList.add('show');
       document.body.classList.add('confirmed');
