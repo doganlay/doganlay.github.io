@@ -13,14 +13,14 @@
     --cream:#fdf1e0;--cream-soft:#f6e6cf;--ink:#2a1620;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  html,body{height:100%;background:#1b0b2e;}
-  body::before{content:"";position:fixed;inset:0;z-index:-1;
-    background:
-      radial-gradient(1200px 700px at 50% -8%, rgba(224,179,94,.28), transparent 60%),
-      radial-gradient(900px 600px at 50% 120%, #4a0f1f 0%, transparent 55%),
-      linear-gradient(170deg,#1b0b2e 0%,#2a1022 55%,#3a0f1f 100%);}
+  html{background:#1b0b2e;}
   body{font-family:'Nunito',sans-serif;color:var(--cream);
-    min-height:100%;
+    background:
+      radial-gradient(1200px 55% at 50% 0%, rgba(224,179,94,.26), transparent 70%),
+      radial-gradient(1100px 45% at 50% 100%, rgba(74,15,31,.95), transparent 60%),
+      linear-gradient(170deg,#1b0b2e 0%,#2a1022 55%,#3a0f1f 100%);
+    background-repeat:no-repeat;background-size:100% 100%;
+    min-height:100vh;
     padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);
     overflow-x:hidden;position:relative;}
   #embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
@@ -146,7 +146,7 @@
     <div class="divider"><span class="d">✨</span></div>
 
     <h2>Will you join us?</h2>
-    <p class="rsvp-intro">Fill this in and we'll see your RSVP instantly 💌</p>
+    <p class="rsvp-intro">Please complete 💌</p>
 
     <label class="field" for="name">Your name</label>
     <input type="text" id="name" placeholder="e.g. Jordan Smith" autocomplete="name">
@@ -260,7 +260,6 @@
         Name:payload.name,
         Response:payload.response,
         Party_size:coming?payload.party:0,
-        Extra_guests:coming?(payload.party-1):0,
         Note:payload.note||"(none)"
       })
     }).then(function(r){return r.json();})
