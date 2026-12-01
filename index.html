@@ -13,14 +13,13 @@
     --cream:#fdf1e0;--cream-soft:#f6e6cf;--ink:#2a1620;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  html,body{height:100%;}
-  html{background:#1b0b2e;}
-  body{font-family:'Nunito',sans-serif;color:var(--cream);
+  html,body{height:100%;background:#1b0b2e;}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
     background:
       radial-gradient(1200px 700px at 50% -8%, rgba(224,179,94,.28), transparent 60%),
       radial-gradient(900px 600px at 50% 120%, #4a0f1f 0%, transparent 55%),
-      linear-gradient(170deg,#1b0b2e 0%,#2a1022 55%,#3a0f1f 100%);
-    background-repeat:no-repeat;background-attachment:fixed;background-size:cover;
+      linear-gradient(170deg,#1b0b2e 0%,#2a1022 55%,#3a0f1f 100%);}
+  body{font-family:'Nunito',sans-serif;color:var(--cream);
     min-height:100%;
     padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);
     overflow-x:hidden;position:relative;}
@@ -129,7 +128,7 @@
 
     <div class="details">
       <div class="ic">📅</div><div><div class="lbl">When</div><div class="val">Saturday, December 19th</div></div>
-      <div class="ic">🌙</div><div><div class="lbl">Time</div><div class="val">7:00 PM, as the long night begins</div></div>
+      <div class="ic">🌙</div><div><div class="lbl">Time</div><div class="val">7:00 PM</div></div>
       <div class="ic">📍</div><div><div class="lbl">Where</div><div class="val">20487 65 Ave, Langley, BC</div></div>
       <div class="ic">🍉</div><div><div class="lbl">We'll have</div><div class="val">Food, drinks &amp; good company</div></div>
     </div>
@@ -141,7 +140,7 @@
 
     <div class="arrival">
       <div class="arrival-h">🚗 Getting here</div>
-      <div class="arrival-b">[Parking &amp; access instructions go here — e.g. where to park, which door, buzzer/unit, gate code.]</div>
+      <div class="arrival-b">We'll send everyone parkade access / buzz-code instructions closer to the 19th.</div>
     </div>
 
     <div class="divider"><span class="d">✨</span></div>
@@ -183,7 +182,6 @@
     <button class="btn secondary" id="againBtn">← Back to the invite</button>
   </section>
 
-  <div class="mini">Made with <span class="heart">♥</span> for the longest, coziest night</div>
 </main>
 
 <script>
